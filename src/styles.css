@@ -1,0 +1,126 @@
+/* 1. 공통 설정: 색상과 여백을 한곳에서 관리합니다. */
+:root {
+  font-family: Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  color: #182735;
+  background: #ffffff;
+  font-synthesis: none;
+  --text-secondary: #526171;
+  --line: #e0e5ea;
+  --page-margin: 48px;
+  --page-width: 1120px;
+}
+
+/* border-box: 패딩과 테두리까지 지정된 너비 안에 포함합니다. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-size: 16px; line-height: 1.6; letter-spacing: -0.025em; }
+h1, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: #245fa3; }
+a:focus-visible { outline: 2px solid #245fa3; outline-offset: 4px; }
+
+/* 2. 페이지 레이아웃: 내용이 적어도 푸터를 화면 아래에 배치합니다. */
+.site { min-height: 100vh; display: flex; flex-direction: column; }
+.container {
+  width: min(calc(100% - var(--page-margin) * 2), var(--page-width));
+  margin-inline: auto;
+}
+.main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+/* 3. 상단 메뉴: Flexbox로 로고와 메뉴를 좌우에 나눕니다. */
+.header { border-bottom: 1px solid var(--line); }
+.header-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand { font-size: 19px; font-weight: 750; letter-spacing: -0.045em; }
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+.nav-list a { display: block; padding-block: 10px; }
+
+/* 4. 본문: Grid로 이미지와 텍스트를 두 열로 배치합니다. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  align-items: start;
+  gap: 56px;
+  padding-block: 40px 52px;
+}
+.hero-image {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #eef2f5;
+  border-radius: 4px;
+}
+.hero-image img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.image-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #526171;
+  font-size: 15px;
+}
+.hero-copy { padding-top: 16px; }
+.hero-copy h1 {
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.045em;
+  word-break: keep-all;
+}
+.hero-copy p {
+  max-width: 42ch;
+  margin-top: 28px;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1.75;
+  word-break: keep-all;
+}
+.notice { margin: 0 auto 24px; padding: 8px 16px; color: #805410; background: #fff7df; }
+
+/* 5. 하단 정보 */
+.footer { border-top: 1px solid var(--line); background: #f5f7f9; }
+.footer-inner { min-height: 150px; padding-block: 30px; }
+.footer-inner strong { font-size: 17px; }
+.footer-inner p { margin-top: 6px; color: var(--text-secondary); font-size: 14px; }
+.footer-inner small { display: block; margin-top: 14px; color: #667587; font-size: 13px; }
+
+/* 스크린 리더에는 읽히지만 화면에 표시되지 않는 텍스트입니다. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 6. 반응형: 화면 폭이 768px 이하이면 본문을 한 열로 변경합니다. */
+@media (max-width: 768px) {
+  :root { --page-margin: 20px; }
+  .header-inner { min-height: 64px; gap: 12px; flex-wrap: wrap; padding-block: 12px; }
+  .nav-list { gap: 16px; font-size: 14px; }
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 28px 40px; }
+  .hero-copy { padding-top: 0; }
+  .hero-copy h1 { font-size: 32px; }
+  .hero-copy p { margin-top: 16px; font-size: 16px; }
+  .footer-inner { min-height: 130px; padding-block: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
