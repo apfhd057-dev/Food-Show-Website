@@ -1,0 +1,8 @@
+{
+  "brand": "My Website",
+  "title": "나의 첫 웹사이트",
+  "description": "React를 활용해 홈페이지를 만들고, 프론트엔드 개발의 기본을 한 단계씩 배워보세요. 작은 화면부터 시작해 나만의 웹사이트를 완성할 수 있습니다.",
+  "image": "/images/hero.png",
+  "imageAlt": "노트북과 노트가 놓인 작업 공간",
+  "footer": "React와 Node.js로 만든 프론트엔드 학습용 홈페이지입니다."
+}
